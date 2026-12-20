@@ -92,7 +92,7 @@ function EmptyChart({ loading = false }) {
         {loading ? "Consultando a fonte" : "Aguardando observações válidas"}
       </strong>
       <span>
-        Novas tentativas são automáticas. Você também pode usar Atualizar.
+        Novas tentativas são automáticas. O botão no topo recarrega a página.
       </span>
     </div>
   );

@@ -54,7 +54,7 @@ Consultas pausam com a aba oculta; ao voltar ou recuperar a conexão, fontes ven
 
 ## Funcionalidades mantidas
 
-Menu lateral compacto, versão mobile, temas claro/escuro, atualização automática/manual, inspeção da fonte, detalhes de compra/venda/máxima/mínima e CSV dos cinco indicadores com valor, unidade, referência, consulta, origem e estado.
+Menu lateral compacto, versão mobile, temas claro/escuro, atualização automática, recarga manual da página, inspeção da fonte, detalhes de compra/venda/máxima/mínima e CSV dos cinco indicadores com valor, unidade, referência, consulta, origem e estado.
 
 A calculadora de soja, milho e boi continua disponível, agora **inteiramente manual** para custos e preço de venda. As premissas são informadas pelo usuário e não são apresentadas como preços de mercado. Conversão para USD somente com câmbio recebido. Não há preço agro automático.
 

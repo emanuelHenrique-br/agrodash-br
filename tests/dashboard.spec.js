@@ -53,9 +53,7 @@ async function fixture(page, offline = false) {
 }
 async function ready(page) {
   await page.goto("/");
-  await expect(
-    page.getByRole("button", { name: "Atualizar cotações", exact: true }),
-  ).toBeEnabled();
+  await expect(page.locator("footer")).toContainText("MONITOR AUTOMÁTICO");
 }
 async function navigate(page, name) {
   const mobile = page.getByRole("button", {
@@ -132,7 +130,7 @@ test("outage keeps missing values empty without adding synthetic charts", async 
   await expect(page.locator(".profit-details")).toContainText("Indisponível");
 });
 
-test("manual crop scenarios survive market refresh and theme preference persists", async ({
+test("manual crop scenarios survive automatic market polling and theme preference persists", async ({
   page,
 }) => {
   await fixture(page);
@@ -146,13 +144,8 @@ test("manual crop scenarios survive market refresh and theme preference persists
   await page.getByLabel("Preço de venda por").fill("80");
   await expect(page.locator(".profit-negative")).toBeVisible();
   await page.clock.install();
-  await page.clock.fastForward(16000);
-  await page
-    .getByRole("button", { name: "Atualizar cotações", exact: true })
-    .click();
-  await expect(
-    page.getByRole("button", { name: "Atualizar cotações", exact: true }),
-  ).toBeEnabled();
+  await page.clock.fastForward(61000);
+  await expect(page.locator("footer")).toContainText("MONITOR AUTOMÁTICO");
   await expect(page.getByLabel("Preço de venda por")).toHaveValue("80");
   await page.getByRole("button", { name: "Milho", exact: true }).click();
   await expect(page.getByLabel("Quantidade")).toHaveValue("1500");
@@ -160,6 +153,19 @@ test("manual crop scenarios survive market refresh and theme preference persists
   await page.getByRole("button", { name: "Ativar tema claro" }).click();
   await page.reload();
   await expect(page.locator(".app-theme")).toHaveClass(/light/);
+});
+
+test("refresh control reloads the page and restores saved preferences", async ({
+  page,
+}) => {
+  await fixture(page);
+  await ready(page);
+  await page.getByRole("button", { name: "Ativar tema claro" }).click();
+  const reloaded = page.waitForEvent("load");
+  await page.getByRole("button", { name: "Recarregar página" }).click();
+  await reloaded;
+  await expect(page.locator(".app-theme")).toHaveClass(/light/);
+  await expect(page.locator("footer")).toContainText("MONITOR AUTOMÁTICO");
 });
 
 test("automatic polling updates currency and marks a failed refresh without erasing its timestamp", async ({
@@ -179,9 +185,7 @@ test("automatic polling updates currency and marks a failed refresh without eras
   const baseline = count;
   await page.clock.fastForward(61000);
   await expect.poll(() => count).toBeGreaterThan(baseline);
-  await expect(
-    page.getByRole("button", { name: "Atualizar cotações", exact: true }),
-  ).toBeEnabled();
+  await expect(page.locator("footer")).toContainText("MONITOR AUTOMÁTICO");
   await page.clock.fastForward(61000);
   await navigate(page, "Taxas & Câmbio");
   await expect(page.locator(".rates-table tbody tr").first()).toContainText(

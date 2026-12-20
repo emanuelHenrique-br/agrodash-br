@@ -799,7 +799,7 @@ export default function App() {
                 {selected.value !== null
                   ? "O valor exibido é o último recebido, com a data original."
                   : "Nenhum preço foi inserido para preencher a lacuna."}{" "}
-                Tente Atualizar ou aguarde o próximo ciclo automático.
+                Recarregue a página ou aguarde o próximo ciclo automático.
               </p>
             )}
             <a

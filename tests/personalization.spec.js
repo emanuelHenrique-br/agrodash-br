@@ -46,9 +46,7 @@ async function setup(page) {
     });
   });
   await page.goto("/");
-  await expect(
-    page.getByRole("button", { name: "Atualizar cotações", exact: true }),
-  ).toBeEnabled();
+  await expect(page.locator("footer")).toContainText("MONITOR AUTOMÁTICO");
   return {
     price: (value) => {
       bid = value;
@@ -57,9 +55,7 @@ async function setup(page) {
 }
 async function refresh(page) {
   await page.clock.fastForward(61000);
-  await expect(
-    page.getByRole("button", { name: "Atualizar cotações", exact: true }),
-  ).toBeEnabled();
+  await expect(page.locator("footer")).toContainText("MONITOR AUTOMÁTICO");
 }
 async function calculator(page) {
   const mobile = page.getByRole("button", {

@@ -43,7 +43,7 @@ const products = {
 };
 export default function App() {
   const market = useMarketData();
-  const { items, loading, online, lastCheck, refresh } = market;
+  const { items, loading, online, lastCheck } = market;
   const alerts = usePriceAlerts(items, online);
   const [tab, setTab] = useState("overview"),
     [expanded, setExpanded] = useState(false),
@@ -346,15 +346,12 @@ export default function App() {
                   <Download size={15} />
                 </button>
                 <button
-                  title="Atualizar"
+                  title="Recarregar página"
                   className="refresh-control"
-                  disabled={loading || !online}
-                  aria-label={
-                    loading ? "Atualizando cotações" : "Atualizar cotações"
-                  }
-                  onClick={() => refresh(true)}
+                  aria-label="Recarregar página"
+                  onClick={() => window.location.reload()}
                 >
-                  <RefreshCw size={15} className={loading ? "spin" : ""} />
+                  <RefreshCw size={15} />
                 </button>
               </div>
             </header>

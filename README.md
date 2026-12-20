@@ -35,7 +35,7 @@ npm run preview
 | CDI anualizado               | Banco Central, SGS 4389              | A cada hora        |
 | IPCA acumulado em 12 meses   | Banco Central, SGS 13522             | A cada hora        |
 
-As fontes agropecuárias incompletas foram removidas da interface e das requisições. Não há endpoint agro, preços de preenchimento, médias fictícias ou câmbio fixo na aplicação executada.
+Na calculadora, há referências diárias de soja (CEPEA/ESALQ, Paraná), milho (ESALQ/B3) e boi gordo (ESALQ/B3, à vista, SP), servidas pelos [endpoints JSON documentados pelo Notícias Agrícolas](https://www.noticiasagricolas.com.br/widgets/). A fonte documenta cache de cinco minutos, respeitado pela consulta automática do painel. Cada card mostra a data publicada e mantém o crédito/link para a fonte. Valores indisponíveis ficam vazios; uma falha preserva somente a última cotação válida e sua referência.
 
 **Nenhuma API externa tem disponibilidade absoluta.** Estes são os cinco indicadores que retornaram observações utilizáveis na verificação real. Os valores são aceitos individualmente após validação; datas inválidas/futuras são rejeitadas. Um erro de consulta preserva somente o último dado recebido, sua data e um aviso de falha. Sem dado anterior, o campo fica vazio.
 
@@ -56,7 +56,7 @@ Consultas pausam com a aba oculta; ao voltar ou recuperar a conexão, fontes ven
 
 Menu lateral compacto, versão mobile, temas claro/escuro, atualização automática, recarga manual da página, inspeção da fonte, detalhes de compra/venda/máxima/mínima e CSV dos cinco indicadores com valor, unidade, referência, consulta, origem e estado.
 
-A calculadora de soja, milho e boi continua disponível, agora **inteiramente manual** para custos e preço de venda. As premissas são informadas pelo usuário e não são apresentadas como preços de mercado. Conversão para USD somente com câmbio recebido. Não há preço agro automático.
+A calculadora de soja, milho e boi mostra as referências diárias verificáveis acima. Custos e quantidades são manuais; o preço de venda também pode ser digitado ou preenchido pelo usuário com uma cotação de referência. Essas cotações são diárias, não preços em tempo real. Conversão para USD somente com câmbio recebido.
 
 ## Alertas e cenários salvos
 
@@ -84,11 +84,12 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-As fixtures existem exclusivamente nos testes. A suíte cobre as cinco fontes, ausência de chamadas agro, alinhamento sem preenchimento, contagens da rosca, validação, polling, falhas, CSV, calculadora manual, temas, teclado, foco e acessibilidade automática. Não substitui auditoria humana das fontes ou testes com leitor de tela.
+As fixtures existem exclusivamente nos testes. A suíte cobre as cinco fontes financeiras, os parsers das três cotações agropecuárias, alinhamento sem preenchimento, contagens da rosca, validação, polling, falhas, CSV, calculadora, temas, teclado, foco e acessibilidade automática. Não substitui auditoria humana das fontes ou testes com leitor de tela.
 
 ## Estrutura
 
 - `src/market-data.js`: fontes, validadores, polling e estados individuais.
+- `src/commodity-data.js` e `src/CropMarketQuotes.jsx`: indicadores diários agro, validação, consulta e estados de cotação.
 - `src/market-analysis.js`: alinhamento e cálculos derivados dos históricos.
 - `src/Dashboard.jsx`: medidores e gráficos do painel principal.
 - `src/App.jsx`: navegação, detalhes, calculadora, fontes e CSV.

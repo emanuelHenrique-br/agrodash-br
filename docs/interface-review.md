@@ -1,6 +1,6 @@
 # Revisão final de interface — edição 03
 
-Escopo: painel principal inspirado no print, páginas de taxas, calculadora manual e fontes; remoção da integração agro. Referência visual: imagem enviada pelo usuário na conversa, com painel azul-marinho/índigo, medidores, barras, rosca e minigráficos. A edição 03 substitui a avaliação anterior.
+Escopo: painel principal inspirado no print, páginas de taxas, calculadora e fontes. Referência visual: imagem enviada pelo usuário na conversa, com painel azul-marinho/índigo, medidores, barras, rosca e minigráficos. A edição 03 substitui a avaliação anterior.
 
 | Domínio        | Evidência                                           | Resultado                                                     |
 | -------------- | --------------------------------------------------- | ------------------------------------------------------------- |
@@ -18,7 +18,7 @@ Escopo: painel principal inspirado no print, páginas de taxas, calculadora manu
 - `npm run build`: build gerado sem alerta de tamanho de chunk.
 - `npm run test:e2e`: 11 testes aprovados.
 - axe em 28 combinações de seção, largura e tema, além do dialog de origem no celular.
-- Remoção de chamadas agro verificada por inspeção da camada de dados e pelas requisições capturadas no navegador.
+- Os cinco indicadores financeiros do painel e a calculadora agropecuária usam camadas de consulta separadas. A calculadora só mostra cotações depois da validação do indicador e da data publicada.
 - CSV verificado com exatamente cinco indicadores e uma linha de cabeçalho.
 - Históricos alinhados por data comum, sem preenchimento, e contagens da rosca verificadas com casos conhecidos.
 - Polling de câmbio, referência preservada em falha, campos manuais, temas e retorno de foco verificados.
@@ -50,3 +50,7 @@ Validação desta etapa: 19 testes aprovados, cobrindo persistência após reloa
 Inspeção geométrica do build de produção em 1920×1080, 1440×900, 892×900 e 375×900: nenhum overflow global ou filho dos cards/medidores ultrapassando a borda inferior. Carregamento e navegação inspecionados sem exceções JavaScript. Capturas atualizadas; `docs/alerts.png` mostra a configuração de limites.
 
 Limites: persistência no navegador e endereço atual, sem sincronização remota. Alertas dependem do painel aberto, conectividade e consultas válidas; não há e-mail, SMS, push ou reconstrução de cotações de períodos fechados. Se o armazenamento estiver bloqueado, há mensagem explícita e uso somente na sessão. Leitor de tela real e notificações do sistema não fazem parte desta cobertura.
+
+## Cotações agropecuárias na calculadora
+
+A edição atual consulta os indicadores diários publicados pelo Notícias Agrícolas para soja CEPEA/ESALQ no Paraná, milho ESALQ/B3 e boi gordo ESALQ/B3 à vista em SP. Cada valor conserva a data da linha publicada; o painel verifica as fontes a cada cinco minutos, igual ao cache documentado. O usuário decide se usa o valor como preço de venda. Preço ausente fica vazio, falha mantém o último valor válido com aviso. Lint, build e 22 testes aprovados; axe cobre a calculadora com as cotações carregadas em desktop/mobile e temas claro/escuro.

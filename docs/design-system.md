@@ -18,7 +18,7 @@ Os dados do print não foram copiados. Todos os valores são recebidos das fonte
 - Barras macro identificadas, sem tratar taxas conceitualmente diferentes como frações de um todo.
 - Contadores do número real de indicadores e observações.
 
-O IPCA está nas barras macro e na página de detalhes. As integrações agropecuárias e respectivos cards foram retirados. A calculadora continua exclusivamente com premissas manuais, identificadas como simulação.
+O IPCA está nas barras macro e na página de detalhes. A calculadora também mostra indicadores agropecuários diários, com praça, unidade, data publicada e fonte. Custos e quantidades continuam manuais; a cotação só vai para o preço de venda após ação explícita do usuário.
 
 ## Tokens e interações
 
@@ -31,6 +31,8 @@ Navegação e botões têm nomes acessíveis. Menus contêm foco e restauram o a
 ## Fontes e limites
 
 Retidos: AwesomeAPI para câmbio/históricos e Banco Central para Selic, CDI e IPCA. A existência de respostas válidas não é garantia de disponibilidade absoluta nem certificação de exatidão econômica. Falhas e referências antigas permanecem explícitas. Nenhum dado artificial é usado para melhorar o desenho dos gráficos.
+
+Para soja, milho e boi na calculadora, o Notícias Agrícolas documenta feeds JSON com cache de cinco minutos e crédito obrigatório. O produto usa indicadores publicados CEPEA/ESALQ, preserva data e unidade, deixa valores indisponíveis em branco e atualiza somente quando a fonte publica uma observação válida.
 
 ## Ajuste para tela inteira
 

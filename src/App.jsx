@@ -29,6 +29,7 @@ import { dateLabel, decimal, money } from "./format.js";
 import { usePriceAlerts } from "./user-settings.js";
 import { PriceAlerts } from "./PriceAlerts.jsx";
 import { Scenarios } from "./Scenarios.jsx";
+import { CropMarketQuotes } from "./CropMarketQuotes.jsx";
 
 const navigation = [
   { id: "overview", name: "Visão Geral", icon: LayoutDashboard },
@@ -481,12 +482,20 @@ export default function App() {
               )}
               {tab === "calculator" && (
                 <div className="calculator-grid">
+                  <CropMarketQuotes
+                    selected={product}
+                    onUse={(key, value) => {
+                      if (product !== key) chooseProduct(key);
+                      setSell(String(value));
+                    }}
+                  />
                   <section className="panel calculator-form">
                     <span className="micro-label">SIMULAÇÃO MANUAL</span>
                     <h2>Calculadora de safra.</h2>
                     <p>
-                      Use os seus custos e o seu preço negociado. Nenhuma
-                      cotação agropecuária é preenchida automaticamente.
+                      Consulte referências diárias para soja, milho e boi.
+                      Selecione uma cotação para usá-la no preço de venda; os
+                      custos continuam manuais.
                     </p>
                     <fieldset>
                       <legend>Produto</legend>
@@ -542,8 +551,9 @@ export default function App() {
                     />
                     <p className="simulation-note">
                       <ShieldCheck size={15} />
-                      Valores informados por você. Premissas de simulação, não
-                      cotações do painel.
+                      O custo é informado por você. O preço de venda pode ser
+                      digitado ou preenchido com a cotação de referência; a
+                      simulação não garante resultado.
                     </p>
                   </section>
                   <div className="calculator-results">
@@ -633,10 +643,10 @@ export default function App() {
                       <br />A referência à vista.
                     </h2>
                     <p>
-                      O painel mantém cinco indicadores que retornaram
-                      observações utilizáveis nas verificações: dólar, euro,
-                      Selic, CDI e IPCA. As fontes agropecuárias incompletas
-                      foram retiradas, inclusive das requisições.
+                      O painel principal mantém cinco indicadores financeiros:
+                      dólar, euro, Selic, CDI e IPCA. Na calculadora, soja,
+                      milho e boi têm indicadores diários de referência do
+                      CEPEA/ESALQ, exibidos com fonte e data publicadas.
                     </p>
                     <p>
                       Nenhum serviço externo garante disponibilidade absoluta.
@@ -681,6 +691,25 @@ export default function App() {
                           rel="noreferrer"
                         >
                           Consultar origem <ExternalLink size={12} />
+                        </a>
+                      </div>
+                    </article>
+                    <article>
+                      <span className="catalog-number">03</span>
+                      <div>
+                        <h3>CEPEA/ESALQ · via Notícias Agrícolas</h3>
+                        <p>
+                          Indicadores diários de soja no Paraná, milho ESALQ/B3
+                          e boi gordo à vista em SP. Consultas na calculadora a
+                          cada cinco minutos; cada valor preserva sua data
+                          publicada.
+                        </p>
+                        <a
+                          href="https://www.noticiasagricolas.com.br/widgets/"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Endpoints, cache e termos <ExternalLink size={12} />
                         </a>
                       </div>
                     </article>

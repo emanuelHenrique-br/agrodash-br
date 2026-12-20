@@ -2,10 +2,47 @@ import { todayBR } from "../src/market-data.js";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+function commodityPayload(url) {
+  const entry = url.includes("/soja.json")
+    ? {
+        title: "Indicador da Soja Cepea/Esalq - Paraná",
+        header: "Valor R$/ Saca de 60 kg",
+        value: "157,13",
+      }
+    : url.includes("/milho.json")
+      ? {
+          title: "Indicador do Milho Esalq/B3",
+          header: "Valor (R$/sc 60 kg)",
+          value: "65,73",
+        }
+      : {
+          title: "Indicador do Boi Gordo Esalq / B3",
+          header: "à vista R$",
+          value: "393,55",
+        };
+  return {
+    tabelas: [
+      {
+        titulo: entry.title,
+        colunas: { "1": "Data", "2": entry.header, "3": "Variação (%)" },
+        valores: {
+          "1": {
+            "1": todayBR().split("-").reverse().join("/"),
+            "2": entry.value,
+            "3": "0,10%",
+          },
+        },
+      },
+    ],
+  };
+}
+
 async function setup(page) {
   let bid = 5.5;
   await page.route(/^https:\/\//, (route) => {
     const url = route.request().url();
+    if (url.includes("noticiasagricolas.com.br/cotacoes/"))
+      return route.fulfill({ json: commodityPayload(url) });
     if (url.includes("/last/"))
       return route.fulfill({
         json: {

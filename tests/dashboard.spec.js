@@ -20,10 +20,46 @@ const current = () => ({
     timestamp: String(Math.floor(Date.now() / 1000) - 60),
   },
 });
+function commodityPayload(url) {
+  const entry = url.includes("/soja.json")
+    ? {
+        title: "Indicador da Soja Cepea/Esalq - Paraná",
+        header: "Valor R$/ Saca de 60 kg",
+        value: "157,13",
+      }
+    : url.includes("/milho.json")
+      ? {
+          title: "Indicador do Milho Esalq/B3",
+          header: "Valor (R$/sc 60 kg)",
+          value: "65,73",
+        }
+      : {
+          title: "Indicador do Boi Gordo Esalq / B3",
+          header: "à vista R$",
+          value: "393,55",
+        };
+  return {
+    tabelas: [
+      {
+        titulo: entry.title,
+        colunas: { "1": "Data", "2": entry.header, "3": "Variação (%)" },
+        valores: {
+          "1": {
+            "1": todayBR().split("-").reverse().join("/"),
+            "2": entry.value,
+            "3": "0,10%",
+          },
+        },
+      },
+    ],
+  };
+}
 async function fixture(page, offline = false) {
   await page.route(/^https:\/\//, (route) => {
     if (offline) return route.abort();
     const url = route.request().url();
+    if (url.includes("noticiasagricolas.com.br/cotacoes/"))
+      return route.fulfill({ json: commodityPayload(url) });
     if (url.includes("/last/")) return route.fulfill({ json: current() });
     if (url.includes("/daily/"))
       return route.fulfill({
@@ -136,7 +172,21 @@ test("manual crop scenarios survive automatic market polling and theme preferenc
   await fixture(page);
   await ready(page);
   await navigate(page, "Calculadora de Safra");
-  await expect(page.getByLabel("Preço de venda por")).toHaveValue("");
+  await expect(
+    page.getByRole("heading", { name: "Cotações agropecuárias" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("article", { name: /Soja: R\$ 157,13/ }),
+  ).toContainText("Publicado:");
+  await page
+    .getByRole("button", {
+      name: "Usar cotação de Soja no preço de venda",
+    })
+    .click();
+  await expect(
+    page.getByLabel("Preço de venda por saca 60 kg"),
+  ).toHaveValue("157.13");
+  await expect(page.getByLabel("Preço de venda por")).toHaveValue("157.13");
   await expect(page.locator(".profit-number")).toHaveText("—");
   await page.getByLabel("Custo por").fill("100");
   await page.getByLabel("Preço de venda por").fill("140");

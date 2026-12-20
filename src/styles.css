@@ -855,6 +855,145 @@ footer > span:first-child {
 .calculator-form {
   padding: 27px;
 }
+.crop-market {
+  grid-column: 1 / -1;
+  padding: 21px 24px;
+}
+.crop-market-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.crop-market-heading h3 {
+  margin: 8px 0 5px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.crop-market-heading p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+}
+.crop-refresh {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ice);
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+.crop-refresh:hover:not(:disabled) {
+  border-color: var(--mint);
+  color: var(--mint);
+  transform: rotate(12deg);
+}
+.crop-refresh:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.crop-market-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 17px;
+}
+.crop-quote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--frame) 54%, transparent);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+.crop-quote.selected {
+  border-color: var(--mint);
+}
+.crop-quote-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.quote-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--mint) 50%, transparent);
+}
+.crop-quote-value {
+  margin-top: 9px;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.crop-quote-unit,
+.crop-quote-reference,
+.crop-quote-source {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+.crop-quote-source {
+  color: var(--ice);
+}
+.crop-quote-error {
+  margin-top: 6px;
+  color: var(--warning);
+  font-size: 9px;
+  line-height: 1.5;
+}
+.crop-quote > a {
+  margin-top: 9px;
+  color: var(--ice);
+  font-size: 9px;
+  text-underline-offset: 3px;
+}
+.crop-use-quote {
+  min-height: 31px;
+  margin-top: 11px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  font-size: 9px;
+  text-align: left;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.crop-use-quote:hover:not(:disabled),
+.crop-use-quote:focus-visible {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.crop-use-quote:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.crop-market-footnote {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+}
 .calculator-form > p {
   font-size: 12px;
   line-height: 1.9;
@@ -1724,6 +1863,23 @@ footer > span:first-child {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     min-height: 0;
+  }
+  .crop-market {
+    padding: 19px 16px;
+  }
+  .crop-market-grid {
+    gap: 8px;
+  }
+  .crop-quote {
+    padding: 11px;
+  }
+  .crop-quote-value {
+    font-size: 17px;
+  }
+  .crop-use-quote {
+    min-height: 35px;
+    font-size: 9px;
+    line-height: 1.45;
   }
   .calculator-form {
     padding: 22px 18px;

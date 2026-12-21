@@ -112,8 +112,8 @@ test("only retained providers are called, real observations populate all panels 
   await fixture(page);
   await ready(page);
   await expect(page.locator(".gauge-graphic strong")).toHaveText([
-    /5,5000/,
-    /6,1000/,
+    "R$ 5,50",
+    "R$ 6,10",
     "13,75%",
     "13,65%",
   ]);

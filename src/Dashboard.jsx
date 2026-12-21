@@ -32,7 +32,7 @@ import { money, decimal, dateLabel } from "./format.js";
 
 export const indicatorValue = (id, item) =>
   DEFINITIONS[id].kind === "fx"
-    ? money(item.value, 4)
+    ? money(item.value)
     : item.value === null
       ? "—"
       : `${decimal(item.value)}%`;
@@ -55,19 +55,25 @@ export function SourceState({ item }) {
   );
 }
 export function ChangeBadge({ id, item }) {
-  if (item.status !== "verified" || item.delta == null || item.delta === 0)
+  const isFx = DEFINITIONS[id].kind === "fx";
+  if (
+    item.status !== "verified" ||
+    item.delta == null ||
+    item.delta === 0 ||
+    (isFx && Math.round(Math.abs(item.delta) * 100) === 0)
+  )
     return null;
   const positive = item.delta > 0;
   const label =
     DEFINITIONS[id].kind === "fx"
-      ? `${positive ? "+" : ""}${money(item.delta, 4)}`
+      ? `${positive ? "+" : ""}${money(item.delta)}`
       : `${positive ? "+" : ""}${decimal(item.delta)} p.p.`;
   const Icon = positive ? ArrowUpRight : ArrowDownRight;
   return (
     <span
       key={item.changedAt}
       className={`quote-change ${positive ? "increased" : "decreased"}`}
-      title={`Consulta válida anterior: ${DEFINITIONS[id].kind === "fx" ? money(item.previousValue, 4) : `${decimal(item.previousValue)}%`}`}
+      title={`Consulta válida anterior: ${DEFINITIONS[id].kind === "fx" ? money(item.previousValue) : `${decimal(item.previousValue)}%`}`}
     >
       <Icon size={13} />
       <span>
@@ -277,7 +283,7 @@ export function MarketDashboard({
                   contentStyle={tooltipStyle}
                   labelFormatter={(v) => dateLabel(v)}
                   formatter={(v, name) => [
-                    money(v, 4),
+                    money(v),
                     name === "usd" ? "Dólar" : "Euro",
                   ]}
                   cursor={{ fill: "var(--hover)" }}
@@ -516,7 +522,7 @@ export function MarketDashboard({
               <div>
                 <span>{DEFINITIONS[id].symbol} · HISTÓRICO</span>
                 <strong>
-                  {points.length ? money(points.at(-1).value, 4) : "—"}
+                  {points.length ? money(points.at(-1).value) : "—"}
                 </strong>
               </div>
               <span
@@ -540,7 +546,7 @@ export function MarketDashboard({
                       labelFormatter={(_, payload) =>
                         payload?.[0] ? dateLabel(payload[0].payload.date) : ""
                       }
-                      formatter={(v) => [money(v, 4), DEFINITIONS[id].symbol]}
+                  formatter={(v) => [money(v), DEFINITIONS[id].symbol]}
                     />
                     <Area
                       isAnimationActive={!reduced}
@@ -608,8 +614,8 @@ export function MarketDashboard({
               {comparison.map((point) => (
                 <tr key={point.date}>
                   <td>{dateLabel(point.date)}</td>
-                  <td>{money(point.usd, 4)}</td>
-                  <td>{money(point.eur, 4)}</td>
+                  <td>{money(point.usd)}</td>
+                  <td>{money(point.eur)}</td>
                 </tr>
               ))}
             </tbody>

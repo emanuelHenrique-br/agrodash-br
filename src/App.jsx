@@ -466,7 +466,7 @@ export default function App() {
                           ].map(([label, value]) => (
                             <div key={label}>
                               <dt>{label}</dt>
-                              <dd>{money(value ?? null, 4)}</dd>
+                              <dd>{money(value ?? null)}</dd>
                             </div>
                           ))}
                         </dl>
@@ -802,7 +802,7 @@ export default function App() {
                     <dt>Valor na consulta válida anterior</dt>
                     <dd>
                       {DEFINITIONS[inspected].kind === "fx"
-                        ? money(selected.previousValue, 4)
+                        ? money(selected.previousValue)
                         : `${decimal(selected.previousValue)}%`}
                       <small className="previous-reference">
                         {dateLabel(

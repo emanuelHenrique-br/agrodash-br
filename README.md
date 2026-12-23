@@ -4,7 +4,22 @@ Dashboard em tela inteira inspirado no print fornecido: fundo azul-marinho, pain
 
 [![Validate](https://github.com/emanuelHenrique-br/agrodash-br/actions/workflows/ci.yml/badge.svg)](https://github.com/emanuelHenrique-br/agrodash-br/actions/workflows/ci.yml)
 
+## Demonstração visual
+
+[**Abrir a demo online**](https://agrodash-br.vercel.app)
+
 ![AgroDash BR — captura com respostas reais das fontes](docs/desktop.png)
+
+<details>
+<summary>Ver celular, tema claro e alertas</summary>
+
+<img src="docs/mobile.png" width="360" alt="AgroDash BR em celular" />
+
+![AgroDash BR no tema claro](docs/light.png)
+
+![Painel de alertas do AgroDash BR](docs/alerts.png)
+
+</details>
 
 ## Rodar localmente
 
